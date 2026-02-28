@@ -1,0 +1,115 @@
+mkdir SmartSMS
+cd SmartSMS
+
+python -m venv venv
+venv\Scripts\activate
+
+pip install django djangorestframework djangorestframework-simplejwt
+django-admin startproject config .
+
+python manage.py startapp students
+python manage.py startapp core
+python manage.py startapp dashboard
+
+
+python manage.py makemigrations
+python manage.py migrate
+
+
+
+python manage.py createsuperuser
+python manage.py runserver
+
+
+git config --global --add safe.directory E:/projects_praactice/projects_100_Angela/RAVI_/project_1
+
+git add .
+git commit -m "Initial commit - Django Website + Admin Dashboard"
+git remote add origin https://github.com/Ravi-nn/Dashboard_app_django.git
+git remote set-url origin https://github.com/Ravi-nn/Dashboard_app_django.git
+git branch -M main
+git push -u origin main
+
+
+
+git credential-manager-core erase
+git config --global --unset credential.helper
+git config --global credential.helper manager
+
+
+git remote remove origin
+git remote add origin https://github.com/Ravi-nn/Dashboard_app_django.git
+git config --global --unset credential.helper
+
+
+
+new set - 
+    🔥 COMPLETE CLEAN GIT SETUP (FOR FUTURE USE)
+        ✅ 1️⃣ Go Inside Project Folder
+            cd E:\projects_praactice\projects_100_Angela\RAVI_\project_1
+
+        ✅ 2️⃣ Delete Old Git History (If Exists)
+            PowerShell:
+                Remove-Item -Recurse -Force .git
+            If locked → restart PC → then run again.
+                Or in CMD:
+                    rmdir /s /q .git
+
+        ✅ 3️⃣ Initialize Fresh Repository
+            git init
+
+        ✅ 4️⃣ Set Correct Git Author (VERY IMPORTANT)
+            git config user.name "Ravi-nn"
+            git config user.email "ravichurnia23@gmail.com"
+
+            Verify:
+                git config user.name
+                git config user.email
+
+        ✅ 5️⃣ Add Files
+            git add .
+
+        ✅ 6️⃣ Create Clean Commit
+            git commit -m "Initial commit - Django Website + Admin Dashboard"
+            
+            Verify author:
+                git log
+
+
+        Must show:
+            Author: Ravi-nn <ravichurnia23@gmail.com>
+
+        ✅ 7️⃣ Connect To GitHub Repository
+            git remote add origin https://github.com/Ravi-nn/Dashboard_app_django.git
+
+        ✅ 8️⃣ Rename Branch To Main
+            git branch -M main
+
+        ✅ 9️⃣ Push (Force If Repo Is Not Empty)
+            If repo is empty:
+                git push -u origin main
+
+            If GitHub repo contains README or something:
+                git push -u origin main --force
+
+
+        IF YOU EVER NEED TO CHANGE AUTHOR LATER
+            git commit --amend --author="Ravi-nn <ravichurnia23@gmail.com>" --no-edit
+            git push --force
+
+        🚀 FULL CLEAN TEMPLATE (COPY FOR FUTURE)
+            cd project_folder
+            Remove-Item -Recurse -Force .git
+            git init
+            git config user.name "YourName"
+            git config user.email "your@email.com"
+            git add .
+            git commit -m "Initial commit"
+            git remote add origin https://github.com/username/repo.git
+            git branch -M main
+            git push -u origin main --force
+
+        python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+
+
+SECRET_KEY = c!)@8kzqb&8jfrqj6_dapb=w)$vra4d**n@&9(rr0#hp+f4!bf
