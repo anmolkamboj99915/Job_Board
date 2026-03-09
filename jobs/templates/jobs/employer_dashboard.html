@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Employer Dashboard</h2>
+    <hr>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white">
+                <div class="card-body">
+                    <h4>{{ total_jobs|default:0 }}</h4>
+                    <p>Total Jobs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h4>{{ open_jobs|default:0 }}</h4>
+                    <p>Open Jobs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-danger text-white">
+                <div class="card-body">
+                    <h4>{{ closed_jobs|default:0 }}</h4>
+                    <p>Closed Jobs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-dark text-white">
+                <div class="card-body">
+                    <h4>{{ total_applications|default:0 }}</h4>
+                    <p>Total Applications</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% for job in jobs %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{{ job.title }}</h4>
+                <p><strong>Company:</strong> {{ job.company_name }}</p>
+                <p><strong>Total Applicants:</strong> {{ job.application_count }}</p>
+                <a href="{% url 'edit-job' job.pk %}" class="btn btn-sm btn-warning"> Edit </a>
+                <form method="POST" action="{% url 'delete-job' job.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+        
+                <hr>
+
+                {% for application in job.applications.all %}
+                    <div class="border p-2 mb-2">
+                        <p><strong>Applicant:</strong> {{ application.applicant.username }}</p>
+                        <p><strong>Email:</strong> {{ application.applicant.email }}</p>
+                        <p><strong>Applied On:</strong> {{ application.applied_at }}</p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {% if application.status == "pending" %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% elif application.status == "shortlisted" %}
+                                <span class="badge bg-success">Shortlisted</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% endif %}
+                        </p>
+
+                        <form method="POST" action="{% url 'update-application-status' application.pk %}">
+                            {% csrf_token %}
+                            <select name="status" class="form-select mb-2">
+                                <option value="pending" {% if application.status == "pending" %}selected{% endif %}>Pending</option>
+                                <option value="shortlisted" {% if application.status == "shortlisted" %}selected{% endif %}>Shortlisted</option>
+                                <option value="rejected" {% if application.status == "rejected" %}selected{% endif %}>Rejected</option>
+                            </select>
+                            <button class="btn btn-sm btn-primary">Update Status</button>
+                        </form>
+
+                        {% if application.applicant.profile and application.applicant.profile.resume %}
+                            <a href="{{ application.applicant.profile.resume.url }}"
+                                class="btn btn-sm btn-outline-primary" target="_blank">
+                                View Resume
+                            </a>
+                        {% endif %}
+                    </div>
+                {% empty %}
+                    <p>No applicant yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <p>You have not posted any jobs yet.</p>
+    {% endfor %}
+
+    <hr>
+    <h3 class="mt-5">Applications Per Job</h3>
+
+    <canvas id="applicationsChart"></canvas>
+
+    <hr>
+    <h3 class="mt-5">Job Status Distribution</h3>
+
+    <canvas id="statusChart"></canvas>
+</div>
+
+    {% if jobs %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const jobLabels = {{ job_labels|default:"[]"|safe }};
+        const applicationCounts = {{ application_counts|default:"[]"|safe }};
+
+        const ctx1 = document.getElementById('applicationsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels:jobLabels,
+                datasets: [{
+                    label: 'Applications',
+                    data: applicationCounts,
+                    borderWidth: 1,
+                }]
+            }
+        });
+
+        const ctx2 = document.getElementById('statusChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'pie',
+            data: {
+                labels: ['Open Jobs', 'Closed Jobs'],
+                datasets: [{
+                    data: [{{ open_jobs|default:0 }}, {{ closed_jobs|default:0 }}]
+                }]
+            }
+        });
+
+    </script>
+    {% endif %}
+{% endblock %}

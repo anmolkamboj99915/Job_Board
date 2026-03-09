@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>My Applied Jobs</h2>
+    <hr>
+
+    {% for application in applications %}
+        {% if application.job %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h4>{{ application.job.title }}</h4>
+                    <p><strong>Company:</strong> {{ application.job.company_name }}</p>
+                    <p><strong>Applied On:</strong> {{ application.applied_at }}</p>
+                    <a href="{% url 'job-detail' application.job.pk %}"
+                        class="btn btn-sm btn-info">
+                        View Job
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    {% empty %}
+        <p>You have not applied to any jobs yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

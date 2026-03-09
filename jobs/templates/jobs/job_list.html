@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Available Jobs</h2>
+    <hr>
+
+    {% if user.is_authenticated and user.profile and user.profile.user_type == "employer" %}
+        <a href="{% url 'create-job' %}" class="btn btn-primary mb-3">
+            Post New Job
+        </a>
+    {% endif %}
+    <form method="GET" class="mb-3">
+        <select name="category" class="form-select mb-2">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}"
+                    {% if request.GET.category == category.id|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <div class="input-group">
+            <input type="text" name="q" 
+                value="{{ request.GET.q|default:'' }}"
+                placeholder="Search jobs..." 
+                class="form-control">
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </div>
+    </form>
+
+    {% for job in jobs %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4>{{ job.title }}</h4>
+
+                {% if job.status == "open" %}
+                    <span class="badge bg-success">Open</span>
+                {% else %}
+                    <span class="badge bg-danger">Closed</span>
+                {% endif %}
+
+                <p><strong>Company:</strong> {{ job.company_name }} </p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Salary:</strong> {{ job.salary }}</p>
+                <p><strong>Category:</strong> {{ job.category|default:"Uncategorized" }}</p>
+                <a href="{% url 'job-detail' job.pk %}" class="btn btn-sm btn-info">
+                    View Details
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p> No jobs available.</p>
+    {% endfor %}
+    {% if page_obj %}
+        <div class="mt-4">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q|default:'' }}&category={{ request.GET.category|default:'' }}"
+                class="btn btn-outline-primary">Previous</a>
+            {% endif %}
+
+            <span class="mx-2">
+                {% if page_obj.paginator.num_pages > 0 %}
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                {% endif %}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q|default:'' }}&category={{ request.GET.category|default:'' }}"
+                    class="btn btn-outline-primary">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

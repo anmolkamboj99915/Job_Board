@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1>Welcome to JobBoard Portal</h1>
+    <p class="lead">Find your dream job or hire top talent.</p>
+
+    <div class="mt-4">
+        <a href="{% url 'job-list' %}" class="btn btn-primary btn-lg">
+            Browse Jobs
+        </a>
+
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-success btn-lg">
+                Register Now
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

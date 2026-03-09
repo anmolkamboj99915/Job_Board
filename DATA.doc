@@ -11,15 +11,11 @@ python manage.py startapp students
 python manage.py startapp core
 python manage.py startapp dashboard
 
-
 python manage.py makemigrations
 python manage.py migrate
 
-
-
 python manage.py createsuperuser
 python manage.py runserver
-
 
 git config --global --add safe.directory E:/projects_praactice/projects_100_Angela/RAVI_/project_1
 
@@ -30,18 +26,13 @@ git remote set-url origin https://github.com/Ravi-nn/Dashboard_app_django.git
 git branch -M main
 git push -u origin main
 
-
-
 git credential-manager-core erase
 git config --global --unset credential.helper
 git config --global credential.helper manager
 
-
 git remote remove origin
 git remote add origin https://github.com/Ravi-nn/Dashboard_app_django.git
 git config --global --unset credential.helper
-
-
 
 new set - 
     🔥 COMPLETE CLEAN GIT SETUP (FOR FUTURE USE)
@@ -105,7 +96,7 @@ new set -
             git config user.email "your@email.com"
             git add .
             git commit -m "Initial commit"
-            git remote add origin https://github.com/username/repo.git
+            git remote add origin https://github.com/anmolkamboj99915/Job_Board
             git branch -M main
             git push -u origin main --force
 
